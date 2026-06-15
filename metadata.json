@@ -1,0 +1,6 @@
+{
+  "name": "Daily",
+  "description": "A personal routine tracking application featuring water intake monitoring, workout analytics, learning focus tracking, goals management, calendar events scheduling, and rich weekly and monthly statistics charts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

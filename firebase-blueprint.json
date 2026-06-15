@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile containing basic public and display settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "A date-indexed log storing water intake, workout info, and learning updates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateStr": { "type": "string", "description": "YYYY-MM-DD formatted date key" },
+        "waterIntake": { "type": "number", "description": "Water intake in Milliliters" },
+        "workout": {
+          "type": "object",
+          "properties": {
+            "duration": { "type": "number" },
+            "activity": { "type": "string" },
+            "intensity": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
+        "learning": {
+          "type": "object",
+          "properties": {
+            "topic": { "type": "string" },
+            "duration": { "type": "number" },
+            "notes": { "type": "string" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateStr", "waterIntake"]
+    },
+    "GoalSetting": {
+      "title": "GoalSetting",
+      "description": "User targets for bodybuilding and learning pursuits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "body": {
+          "type": "object",
+          "properties": {
+            "waterTarget": { "type": "number", "description": "Target daily water in Milliliters" },
+            "workoutFrequency": { "type": "number", "description": "Workouts per week target count" },
+            "targetWeight": { "type": "number", "description": "Target body weight if any, in kg or lbs" }
+          }
+        },
+        "learning": {
+          "type": "object",
+          "properties": {
+            "weeklyHoursTarget": { "type": "number", "description": "Target weekly learning hours" },
+            "primaryTopic": { "type": "string", "description": "Subject to master" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "A calendar event for a specific day.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "dateStr": { "type": "string", "description": "YYYY-MM-DD date key" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "dateStr"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Information about the registered user."
+    },
+    "users/{userId}/logs/{dateStr}": {
+      "schema": "DailyLog",
+      "description": "Date-indexed logs details including workouts, water and learning."
+    },
+    "users/{userId}/goals/current": {
+      "schema": "GoalSetting",
+      "description": "Current active body and study goals."
+    },
+    "users/{userId}/events/{eventId}": {
+      "schema": "CalendarEvent",
+      "description": "Daily scheduled events and chores."
+    }
+  }
+}

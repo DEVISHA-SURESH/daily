@@ -1,0 +1,9 @@
+{
+  "apiKey": "demo-key-placeholder",
+  "authDomain": "demo-domain-placeholder.firebaseapp.com",
+  "projectId": "daily-tracker-demo",
+  "storageBucket": "daily-tracker-demo.appspot.com",
+  "messagingSenderId": "1111111111",
+  "appId": "1:1111111111:web:1111111111",
+  "firestoreDatabaseId": "(default)"
+}
